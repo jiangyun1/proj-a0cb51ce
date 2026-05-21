@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--namespace 值为映射文件实现的接口全路径-->
+<mapper namespace="com.hd.online.dao.UserDao">
+<!--    select 标签查询 id 与接口里方法名对应-->
+    <select id="getUser" parameterType="com.hd.online.entity.User" resultType="com.hd.online.entity.User">
+        select * from user where userName=#{userName} and password =#{password}
+    </select>
+
+
+
+</mapper>

@@ -1,0 +1,21 @@
+
+# mysql 数据库相关信息
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/test?characterEncoding=UTF-8&ServerTimezone=UTC #数据库url
+    username: root      #数据库账号
+    password: 12345678  #数据库密码
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#    driver-class-name: com.mysql.jdbc.Driver    #数据库驱动
+
+#mapper 映射文件地址
+mybatis:
+  mapper-locations: classpath*:mapper/*Mapper.xml
+server:
+  port: 9000
+
+pagehelper:
+   helper-dialect: mysql  #配置需要分页的数据库
+   reasonable: true  #是否开启合理化
+   support-methods-arguments: true
+   params: count=countsql

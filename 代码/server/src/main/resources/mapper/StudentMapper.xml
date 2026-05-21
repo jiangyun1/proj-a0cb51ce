@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hd.online.dao.StudentDao">
+
+<!--    where 标签的作用只有 where 子标签至少有一个返回值时，会自动加上 where 关键字-->
+    <select id="getlists" parameterType="com.hd.online.entity.Student" resultType="com.hd.online.entity.Student">
+     select * from student
+     <where>
+         <if test="userName!=null and userName!='' ">
+             and userName like concat('%',#{userName},'%')
+         </if>
+         <if test="sex!=null and sex!='' ">
+             and sex=#{sex}
+         </if>
+     </where>
+    </select>
+
+     <!--新增数据 用insert-->
+    <insert id="save" parameterType="com.hd.online.entity.Student">
+       insert  into student (userName,sex,age,telphone,address)
+       values (#{userName},#{sex},#{age},#{telphone},#{address})
+    </insert>
+     <!--    更新操作-->
+    <update id="update" parameterType="com.hd.online.entity.Student">
+        update student
+        <set>
+            <if test="userName!=null and userName !=''">
+                userName=#{userName},
+            </if>
+            <if test="age!=null and age !=0">
+                age=#{age},
+            </if>
+            <if test="sex!=null and sex !=''">
+                sex=#{sex},
+            </if>
+            <if test="telphone!=null and telphone !=''">
+                telphone=#{telphone},
+            </if>
+            <if test="address!=null and address !=''">
+                address=#{address},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+    <!--    删除-->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        delete from student where id=#{id}
+    </delete>
+
+
+<!--    批量删除-->
+    <delete id="" parameterType="list">
+        delete  from student where
+        <foreach collection="array" open="id in(" close=")" index="i"  item="id" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+<!--    id in(1,2)-->
+</mapper>
